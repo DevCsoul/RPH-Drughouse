@@ -32,14 +32,13 @@ function linkClass(active: boolean, mobile = false) {
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [active, setActive] = useState("Home");
-  const [visible, setVisible] = useState(true);
   const lastScrollY = useRef(0);
   const scrollTo = useSmoothScroll(72);
 
+  // Close mobile menu when scrolling down
   useEffect(() => {
     const handleScroll = () => {
       const y = window.scrollY;
-      setVisible(y < 80 || y < lastScrollY.current);
       if (y > lastScrollY.current) setMenuOpen(false);
       lastScrollY.current = y;
     };
@@ -68,11 +67,7 @@ export default function Navbar() {
   };
 
   return (
-    <header
-      className={`fixed top-0 inset-x-0 z-50 w-screen overflow-x-hidden transition-transform duration-300 ease-in-out ${
-        visible ? "translate-y-0" : "-translate-y-full"
-      }`}
-    >
+    <header className="fixed top-0 inset-x-0 z-50 w-screen overflow-x-hidden">
       {/* ── Main bar ── */}
       <div className="w-full box-border px-3 pt-3 max-w-7xl xl:mx-auto">
         {/*
@@ -150,7 +145,7 @@ export default function Navbar() {
       {/* ── Mobile / Tablet slide-down menu ── */}
       <div
         className={`xl:hidden w-full box-border overflow-hidden transition-all duration-300 ease-in-out ${
-          menuOpen ? "max-h-[600px] opacity-100" : "max-h-0 opacity-0"
+          menuOpen ? "max-h-150 opacity-100" : "max-h-0 opacity-0"
         }`}
       >
         <div className="mx-3 mt-1 bg-black/60 backdrop-blur-md rounded-2xl shadow-lg">
