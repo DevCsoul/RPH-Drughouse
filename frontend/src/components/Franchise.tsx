@@ -5,7 +5,12 @@ import {
   Users,
   DollarSign,
   Activity,
+  X,
+  Mail,
+  Phone,
+  Construction,
 } from "lucide-react";
+import { useState } from "react";
 import { ArrowIcon, Badge, SectionHeading } from "./Ui";
 
 const benefits = [
@@ -84,7 +89,85 @@ const stats = [
 const ctaBtnBase =
   "inline-flex items-center gap-2 font-bold px-6 py-3 rounded-xl transition-colors";
 
+function FranchiseModal({ onClose }: { onClose: () => void }) {
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+      onClick={onClose}
+    >
+      <div
+        className="relative bg-white rounded-3xl shadow-2xl max-w-md w-full p-8 text-center"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Close */}
+        <button
+          onClick={onClose}
+          className="absolute top-4 right-4 w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center transition-colors"
+        >
+          <X className="w-4 h-4 text-gray-500" />
+        </button>
+
+        {/* Icon */}
+        <div className="w-16 h-16 rounded-2xl bg-amber-50 text-amber-500 flex items-center justify-center mx-auto mb-5">
+          <Construction className="w-8 h-8" />
+        </div>
+
+        {/* Heading */}
+        <h2 className="text-2xl font-black text-gray-900 mb-2">Coming Soon!</h2>
+        <p className="text-gray-500 text-sm leading-relaxed mb-6">
+          Our franchise application portal is currently under development. In
+          the meantime, please reach out to us directly and our franchise team
+          will be happy to assist you.
+        </p>
+
+        {/* Contact options */}
+        <div className="flex flex-col gap-3">
+          <a
+            href="mailto:rphdrughouse@gmail.com"
+            className="flex items-center gap-3 px-5 py-3.5 rounded-xl border border-blue-100 bg-blue-50 hover:bg-blue-100 transition-colors group"
+          >
+            <div className="w-9 h-9 rounded-lg bg-blue-600 text-white flex items-center justify-center shrink-0">
+              <Mail className="w-4 h-4" />
+            </div>
+            <div className="text-left">
+              <div className="text-xs text-gray-400 font-medium">
+                Email us at
+              </div>
+              <div className="text-sm font-bold text-blue-700 group-hover:text-blue-800">
+                rphdrughouse@gmail.com
+              </div>
+            </div>
+          </a>
+
+          <a
+            href="tel:+639XXXXXXXXX"
+            className="flex items-center gap-3 px-5 py-3.5 rounded-xl border border-green-100 bg-green-50 hover:bg-green-100 transition-colors group"
+          >
+            <div className="w-9 h-9 rounded-lg bg-green-600 text-white flex items-center justify-center shrink-0">
+              <Phone className="w-4 h-4" />
+            </div>
+            <div className="text-left">
+              <div className="text-xs text-gray-400 font-medium">
+                Call us at
+              </div>
+              <div className="text-sm font-bold text-green-700 group-hover:text-green-800">
+                +(63)999-156-1692
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <p className="text-xs text-gray-400 mt-5">
+          We typically respond within 1-2 business days.
+        </p>
+      </div>
+    </div>
+  );
+}
+
 export default function Franchise() {
+  const [showModal, setShowModal] = useState(false);
+
   return (
     <section id="franchise" className="bg-white">
       {/* ── Hero Banner ── */}
@@ -116,12 +199,12 @@ export default function Franchise() {
             data-aos-delay="300"
             className="flex flex-wrap gap-3"
           >
-            <a
-              href="#franchise-form"
+            <button
+              onClick={() => setShowModal(true)}
               className={`${ctaBtnBase} bg-green-500 hover:bg-green-400 text-white shadow-lg shadow-green-900/30`}
             >
               Apply Now <ArrowIcon />
-            </a>
+            </button>
             <a
               href="#franchise-steps"
               className={`${ctaBtnBase} bg-white/10 hover:bg-white/20 border border-white/30 text-white`}
@@ -228,14 +311,17 @@ export default function Franchise() {
             Take the first step toward owning your own RPh Drughouse branch. Our
             franchise team is ready to guide you.
           </p>
-          <a
-            href="/franchise/apply"
+          <button
+            onClick={() => setShowModal(true)}
             className={`${ctaBtnBase} bg-green-500 hover:bg-green-400 active:scale-[0.98] text-white shadow-lg shadow-green-900/30 px-8 py-4 text-base`}
           >
             Apply Now <ArrowIcon />
-          </a>
+          </button>
         </div>
       </div>
+
+      {/* ── Franchise Application Modal ── */}
+      {showModal && <FranchiseModal onClose={() => setShowModal(false)} />}
     </section>
   );
 }
