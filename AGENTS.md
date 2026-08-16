@@ -2,23 +2,35 @@
 
 Working agreement for AI assistants working in this repository.
 
-## Teams & boundaries
+## Architecture
 
-- `backend/` — Laravel 13 JSON API, owned by Harold. Never touch `frontend/` without Harold's explicit go-ahead.
-- `frontend/` — React 19 + Vite + Tailwind, owned by the frontend teammate. Never modify without permission; if a backend change requires a frontend change, tell Harold first so he can coordinate.
-- Single git repo; Harold uploads to GitHub.
+Laravel 13 monolith with **Inertia + React + Tailwind 4**. Laravel serves the React pages; no JSON API, no Sanctum, no CORS. Do NOT introduce an API/token layer without Harold explicitly asking.
 
-## Backend rules (backend/)
+- `routes/web.php` — all routes (web session auth).
+- `resources/js/Pages/` — one React page per route (Home, Login, Dashboard, Admin/Users).
+- `resources/js/components/` — the marketing site design, ported unchanged from the frontend teammate. **Never redesign these**; wiring data into them is fine. All new UI goes in `Pages/`.
+- `app/Http/Middleware/EnsureUserIsAdmin.php` — `admin` middleware alias for admin routes.
 
-- PHP + Laravel only. No Node/Python tooling, no Blade views, no session/web auth (pure API, Sanctum tokens).
-- Run before any commit: `php artisan test` (all green) and `php artisan pint`.
-- Commands run with Laragon's PHP: `C:\laragon\bin\php\php-8.3.30-Win32-vs16-x64\php.exe` (php is not on PATH).
-- DB: MySQL `rph_drughouse`; schema normalized; no speculative tables (YAGNI).
-- Security: Form Request validation, API Resources, rate limiting on login, admin middleware for admin routes, secrets only in `.env` (gitignored), `ADMIN_*` env-driven seeder.
-- Responses: `{ "data": ... }` via API Resources. No envelope wrapper, no service layers unless the code genuinely grows into them.
-- Add endpoints with feature tests; keep the Scramble docs (`/docs/api`) accurate as the frontend contract.
+## Rules
 
-## Verification
+- Accounts are admin-created only (no public registration). First admin seeded from `ADMIN_*` env vars.
+- Roles: `admin` | `staff` (MySQL enum, default `staff`), `app/Enums/UserRole.php`.
+- Login rate-limited (`throttle:login`, 5/min per email) — defined in `AppServiceProvider`.
+- Form Requests for validation, plain controllers, no service layers unless code genuinely grows into them.
+- Security: bcrypt, CSRF (web), session auth, least-privilege roles, secrets only in `.env`.
+- Never commit `.env` or credentials.
 
-- Backend: `php artisan test` (17 tests), `php artisan pint`.
-- Frontend: `npm run lint` in `frontend/`.
+## Verification (run before any commit)
+
+```bash
+php artisan test      # feature tests — all green
+php artisan pint      # PHP style
+npm run typecheck     # TypeScript
+npm run build         # production assets
+```
+
+## Environment
+
+- PHP is not on the global PATH — use `C:\laragon\bin\php\php-8.3.30-Win32-vs16-x64\php.exe`.
+- npm must be invoked as `npm.cmd` in PowerShell (execution policy blocks `npm.ps1`).
+- Local site: `http://rph-drughouse.test` (Laragon vhost → `public/`).
