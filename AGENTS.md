@@ -33,4 +33,4 @@ npm run build         # production assets
 
 - PHP is not on the global PATH — use `C:\laragon\bin\php\php-8.3.30-Win32-vs16-x64\php.exe`.
 - npm must be invoked as `npm.cmd` in PowerShell (execution policy blocks `npm.ps1`).
-- Local site: `http://rph-drughouse.test` (Laragon vhost → `public/`).
+- Local site: `http://rphdrughouse.com` (Laragon vhost → `public/`; hosts entry on dev machines).

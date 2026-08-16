@@ -44,4 +44,4 @@ bcrypt; strong passwords (min 8, letters+numbers); Form Request validation; mass
 ## Verification
 
 - `php artisan test` — 17 passed; `php artisan pint` — clean; `npm run typecheck` — clean; `npm run build` — ok.
-- Live browser check on `http://rph-drughouse.test`: home renders the design; login → dashboard (RPh Admin, role admin); admin users page creates and lists accounts; logout returns to home.
+- Live browser check on `http://rphdrughouse.com`: home renders the design; login → dashboard (RPh Admin, role admin); admin users page creates and lists accounts; logout returns to home.

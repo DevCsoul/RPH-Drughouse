@@ -8,7 +8,8 @@ One Laravel application: **Laravel 13 + Inertia + React + Tailwind** (a monolith
 
 Requirements: Laragon with PHP 8.3 + MySQL, Node.js.
 
-1. **Vhost** (Laragon → *Add Virtual Host*): name `rph-drughouse.test` → path `C:\laragon\www\RPH-Drughouse\public` (or wherever you cloned it).
+1. **Vhost** (Laragon → *Add Virtual Host*): name `rphdrughouse.com` → path `C:\laragon\www\RPH-Drughouse\public` (or wherever you cloned it).
+   Also add `127.0.0.1 rphdrughouse.com` to `C:\Windows\System32\drivers\etc\hosts` (admin rights).
 2. **Database**: create `rph_drughouse` (MySQL, utf8mb4).
 3. **Backend**:
    ```bash
@@ -23,10 +24,10 @@ Requirements: Laragon with PHP 8.3 + MySQL, Node.js.
    npm install
    npm run build      # production assets
    # or during development:
-   npm run dev        # Vite dev server + HMR, page loads via rph-drughouse.test
+   npm run dev        # Vite dev server + HMR, page loads via rphdrughouse.com
    ```
 
-Then open **http://rph-drughouse.test**.
+Then open **http://rphdrughouse.com**.
 
 ## Pages
 
