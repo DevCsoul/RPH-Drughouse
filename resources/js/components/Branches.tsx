@@ -1,29 +1,31 @@
 import { useState } from 'react'
 
 const branches = [
-  {
+   {
     id: 1,
-    name: 'Branch 1',
-    address: 'Niones Building, Caibaan Road, Corner 1, Tacloban City, 6500 Leyte. Behind CitiHardware',
-    contact: '(053) 123-4567',
-    hours: '8am - 5pm',
-    mapUrl: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3921.123456789!2d125.0!3d11.24!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTHCsDE0JzI0LjAiTiAxMjXCsDAwJzAwLjAiRQ!5e1!3m2!1sen!2sph!4v1234567890',
-  },
-  {
-    id: 2,
-    name: 'Branch 2',
+    name: 'Main Branch',
     address: 'Corner Salazar and Justice Romualdez Street, Tacloban City, Leyte',
     contact: '(053) 234-5678',
     hours: '8am - 5pm',
-    mapUrl: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3921.987654321!2d125.02!3d11.25!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTHCsDE1JzAwLjAiTiAxMjXCsDAxJzEyLjAiRQ!5e1!3m2!1sen!2sph!4v1234567890',
+    mapUrl: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3913.215647372864!2d125.0009632!3d11.245540799999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x330870d147f266fd%3A0xec3079f91904eea2!2sRph%20Drughouse!5e0!3m2!1sen!2sph!4v1786966729005!5m2!1sen!2sph',
   },
+
+  {
+    id: 2,
+    name: 'Branch 2',
+    address: 'Justice Romualdez St, Tacloban City, 6500 Leyte',
+    contact: '(053) 123-4567',
+    hours: '8am - 5pm',
+    mapUrl: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3913.205167416766!2d125.00143750000001!3d11.2463125!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3308712e4349f221%3A0xb54d915828e51192!2sRPH%20DRUGHOUSE!5e0!3m2!1sen!2sph!4v1786966789173!5m2!1sen!2sph',
+  },
+ 
   {
     id: 3,
     name: 'Branch 3',
     address: 'Brgy. Nalibunan, Abuyog, Leyte',
     contact: '(053) 345-6789',
     hours: '8am - 5pm',
-    mapUrl: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3921.111222333!2d125.03!3d10.74!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTDCsDQ0JzI0LjAiTiAxMjXCsDAxJzQ4LjAiRQ!5e1!3m2!1sen!2sph!4v1234567890',
+    mapUrl: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.8766244419085!2d125.01233839999999!3d10.743990900000002!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3307bb80030620bb%3A0x84fc20d5ff6d7de0!2sRPh%20Drughouse!5e0!3m2!1sen!2sph!4v1786966837301!5m2!1sen!2sph',
   },
 ]
 
@@ -47,8 +49,9 @@ export default function Branches() {
           {/* Map embed */}
           <div className="flex-1 w-full">
             <iframe
-              src={branches[0].mapUrl}
-              className="w-full h-56 rounded-2xl shadow-lg border-0"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d978.3937973930203!2d124.9928868543623!3d11.219033885601961!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x330876e03a82cfc9%3A0x5a2e0fe5d90b2c3c!2s6X9V%2BJF9%2C%201%2C%20Tacloban%20City%2C%20Leyte!5e0!3m2!1sen!2sph!4v1786967022040!5m2!1sen!2sph"
+              className="w-full h-84
+              rounded-2xl shadow-lg border-0"
               allowFullScreen
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
@@ -57,11 +60,11 @@ export default function Branches() {
         </div>
       </section>
 
-      {/* ── Some of Our Branches ── */}
+      {/* ── Our Branches ── */}
       <section id="branches" className="py-20 px-6">
         <div className="max-w-7xl mx-auto">
           <h2 className="text-4xl md:text-5xl font-black text-gray-900 mb-10">
-            Some of Our Branches
+            Our Branches
           </h2>
 
           <div className="flex flex-col md:flex-row gap-10">

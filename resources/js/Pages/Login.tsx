@@ -1,59 +1,70 @@
 import { router } from '@inertiajs/react'
 import { useState } from 'react'
+import { X } from 'lucide-react'
+import LoginForm from '../components/auth/LoginForm'
+import RegisterForm from '../components/auth/RegisterForm'
+
+type AuthMode = 'login' | 'register'
 
 interface Props {
-  errors: Record<string, string>
+  errors?: Record<string, string>
+  /** Provided when Login is rendered as a modal (e.g. from ArticleDetailPage/ArticleListPage). */
+  onClose?: () => void
+  initialMode?: AuthMode
 }
 
-export default function Login({ errors }: Props) {
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
-  const [submitting, setSubmitting] = useState(false)
+export default function Login({ errors = {}, onClose, initialMode = 'login' }: Props) {
+  const [mode, setMode] = useState<AuthMode>(initialMode)
 
-  function submit(e: React.FormEvent) {
-    e.preventDefault()
-    setSubmitting(true)
-    router.post('/login', { email, password }, { onFinish: () => setSubmitting(false) })
+  // When used standalone (Inertia page at /login) there's no onClose handler,
+  // so closing just navigates back home instead.
+  function handleClose() {
+    if (onClose) {
+      onClose()
+    } else {
+      router.visit('/')
+    }
   }
 
   return (
-    <div style={{ maxWidth: 360, margin: '80px auto', fontFamily: 'system-ui, sans-serif' }}>
-      <h1>RPh Drughouse — Login</h1>
-
-      {errors.email && <p style={{ color: 'red' }}>{errors.email}</p>}
-
-      <form onSubmit={submit}>
-        <div>
-          <label htmlFor="email">Email</label>
-          <br />
-          <input
-            id="email"
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-            autoFocus
-            style={{ width: '100%', padding: 6 }}
-          />
-        </div>
-
-        <div style={{ marginTop: 8 }}>
-          <label htmlFor="password">Password</label>
-          <br />
-          <input
-            id="password"
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-            style={{ width: '100%', padding: 6 }}
-          />
-        </div>
-
-        <button type="submit" disabled={submitting} style={{ marginTop: 12, width: '100%', padding: 6 }}>
-          {submitting ? 'Logging in…' : 'Log in'}
+    <div
+      className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+      onClick={handleClose}
+    >
+      <div
+        className="relative bg-white rounded-3xl shadow-2xl w-full max-w-sm max-h-[90vh] overflow-hidden flex flex-col"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button
+          type="button"
+          onClick={handleClose}
+          className="absolute top-4 right-4 z-10 w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center transition-colors"
+        >
+          <X className="w-4 h-4 text-gray-500" />
         </button>
-      </form>
+
+        <div className="overflow-y-auto flex-1 p-8 [&::-webkit-scrollbar]:w-1 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-gray-200 [&::-webkit-scrollbar-thumb]:rounded-full">
+          <div className="flex flex-col items-center mb-6">
+            <img
+              src="/images/nav-logo.png"
+              alt="RPh Drughouse Logo"
+              className="h-8 w-auto mb-4"
+            />
+            <h2 className="text-2xl font-black text-gray-900">
+              {mode === 'login' ? 'Welcome back' : 'Create account'}
+            </h2>
+            <p className="text-gray-400 text-sm mt-1">
+              {mode === 'login' ? 'Sign in to your account' : 'Join RPh Drughouse today'}
+            </p>
+          </div>
+
+          {mode === 'login' ? (
+            <LoginForm errors={errors} onSwitchToRegister={() => setMode('register')} />
+          ) : (
+            <RegisterForm onSwitchToLogin={() => setMode('login')} />
+          )}
+        </div>
+      </div>
     </div>
   )
 }
