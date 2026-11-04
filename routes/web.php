@@ -13,8 +13,9 @@ Route::middleware('guest')->group(function () {
     Route::post('/login', [LoginController::class, 'store'])->middleware('throttle:login');
 });
 
+Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
+
 Route::middleware('auth')->group(function () {
-    Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
     Route::get('/dashboard', fn () => Inertia::render('Dashboard'))->name('dashboard');
 
     Route::middleware('admin')->prefix('admin')->name('admin.')->group(function () {

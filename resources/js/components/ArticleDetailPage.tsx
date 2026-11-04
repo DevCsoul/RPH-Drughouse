@@ -1,55 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { ArrowLeft, Calendar, Tag } from "lucide-react";
 import type { Article } from "../data/articles";
-import Login from "../Pages/Login";
-
-// ── Article Detail Navbar ────────────────────────────────────────────────────
-
-function ArticleDetailNavbar({ onBack }: { onBack: () => void }) {
-  const [showAuth, setShowAuth] = useState(false);
-
-  return (
-    <>
-      <header className="fixed top-0 z-50 w-full">
-        <div className="w-full box-border px-3 pt-3 max-w-7xl xl:mx-auto">
-          <div className="grid grid-cols-[auto_1fr_auto] items-center h-16 px-3 rounded-full bg-black/50 backdrop-blur-sm gap-2">
-            <a
-              href="#"
-              onClick={(e) => {
-                e.preventDefault();
-                onBack();
-              }}
-              className="flex items-center gap-2 shrink-0"
-            >
-              <img
-                src="/images/nav-logo.png"
-                alt="RPh Drughouse Logo"
-                className="h-6 w-auto"
-              />
-            </a>
-            <div className="flex items-center justify-center">
-              <button
-                onClick={onBack}
-                className="flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-gray-100 hover:text-blue-400 rounded transition-colors"
-              >
-                Home
-              </button>
-            </div>
-            <div className="flex items-center justify-end">
-              <button
-                onClick={() => setShowAuth(true)}
-                className="bg-green-500 px-4 py-2 text-sm font-medium text-white rounded-full hover:bg-green-600 cursor-pointer transition-colors shrink-0"
-              >
-                Login
-              </button>
-            </div>
-          </div>
-        </div>
-      </header>
-      {showAuth && <Login errors={{}} onClose={() => setShowAuth(false)} />}
-    </>
-  );
-}
 
 // ── Page ─────────────────────────────────────────────────────────────────────
 
@@ -70,14 +21,23 @@ export default function ArticleDetailPage({
 
   return (
     <div ref={containerRef} className="h-screen overflow-y-auto bg-white">
-      <ArticleDetailNavbar onBack={onBack} />
+      <div className="max-w-3xl mx-auto px-6 py-4">
+        <button
+          onClick={onBack}
+          className="inline-flex items-center gap-2 text-sm text-blue-600 hover:text-blue-800 font-medium transition-colors"
+        >
+          <ArrowLeft className="w-4 h-4" /> Back
+        </button>
+      </div>
 
-      <div className="w-full h-72 sm:h-96 md:h-120 overflow-hidden bg-gray-200">
-        <img
-          src={article.image}
-          alt={article.title}
-          className="w-full h-full object-cover"
-        />
+      <div className="max-w-3xl mx-auto px-6">
+        <div className="w-full aspect-video overflow-hidden bg-gray-200 rounded-xl">
+          <img
+            src={article.image}
+            alt={article.title}
+            className="w-full h-full object-cover"
+          />
+        </div>
       </div>
 
       <div className="max-w-3xl mx-auto px-6 py-12">
@@ -156,15 +116,6 @@ export default function ArticleDetailPage({
           </p>
         </div>
 
-        <div className="border-t border-gray-100 mt-12 pt-8">
-          <button
-            onClick={onBack}
-            className="inline-flex items-center gap-2 text-sm text-blue-600 hover:text-blue-800 font-medium transition-colors"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            Back to articles
-          </button>
-        </div>
       </div>
     </div>
   );
